@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background:#E6E6FA;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: #98FF98;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            color:#800000;
+        }
+
+        .navbar a {
+            color:#DA70D6;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Section styling */
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .product-boxes {
+            display: flex;
+            gap: 20px;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            width: 200px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        .box button {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .form-section {
+            display: flex;
+            gap: 40px;
+            margin-top: 25px;
+        }
+
+        form {
+            background: white;
+            padding: 20px;
+            width: 250px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.1);
+        }
+
+        input {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 7px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: #eee;
+            margin-top: 30px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <div class="navbar">
+        <div class="logo"><b>ShopEase</b></div>
+        <div class="menu">
+            <a href="#">Home</a>
+            <a href="#">Products</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact Us</a>
+            <a href="#">Login</a>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <h2>Welcome to ShopEase!</h2>
+        <p>Your one-stop online shop for all essentials.</p>
+
+
+        <!-- Product Items -->
+        <h3>Product Items</h3>
+
+        <div class="product-boxes">
+            <div class="box">
+                <h4>Smartphone</h4>
+                <p>₹15,000</p>
+                <button onclick="addWishlist('Smartphone')">Add to Wishlist</button>
+            </div>
+
+            <div class="box">
+                <h4>Headphones</h4>
+                <p>₹1,500</p>
+                <button onclick="addWishlist('Headphones')">Add to Wishlist</button>
+            </div>
+
+            <div class="box">
+                <h4>Laptop</h4>
+                <p>₹45,000</p>
+                <button onclick="addWishlist('Laptop')">Add to Wishlist</button>
+            </div>
+        </div>
+
+
+        <!-- Registration + Login -->
+        <h3>User Registration & Login</h3>
+
+        <div class="form-section">
+
+            <!-- Register Form -->
+            <form onsubmit="return registerUser()">
+                <h4>Register</h4>
+                <input type="text" id="reg-name" placeholder="Full Name" required>
+                <input type="email" id="reg-email" placeholder="Email" required>
+                <input type="password" id="reg-pass" placeholder="Password" required>
+                <button type="submit">Register</button>
+            </form>
+
+            <!-- Login Form -->
+            <form onsubmit="return loginUser()">
+                <h4>Login</h4>
+                <input type="email" id="login-email" placeholder="Email" required>
+                <input type="password" id="login-pass" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+
+        </div>
+
+
+        <!-- Orders + Wishlist -->
+        <h3>My Orders & Wishlist</h3>
+        <ul>
+            <li>Order #101 – Smartphone – Delivered</li>
+            <li>Order #102 – Headphones – In Transit</li>
+        </ul>
+
+        <h4>Wishlist:</h4>
+        <ul id="wishlist">
+            <li>Laptop</li>
+            <li>Smart Watch</li>
+        </ul>
+
+        <h4>Comments & Reviews</h4>
+        <p>“Great quality products and fast delivery!”</p>
+
+
+        <!-- Customer Care -->
+        <h3>Customer Care</h3>
+        <p>Email: support@shopease.com</p>
+        <p>Phone: +91 98765 43210</p>
+
+
+        <!-- About Us -->
+        <h3>About Us</h3>
+        <p>ShopEase is an e-commerce portal providing top-quality products with excellent customer service.</p>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="footer">
+        © 2025 ShopEase. All rights reserved.
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function addWishlist(item) {
+            let ul = document.getElementById("wishlist");
+            let li = document.createElement("li");
+            li.innerText = item;
+            ul.appendChild(li);
+            alert(item + " added to wishlist!");
+        }
+
+        function registerUser() {
+            alert("Registration Successful!");
+            return false;
+        }
+
+        function loginUser() {
+            alert("Login Successful!");
+            return false;
+        }
+    </script>
+
+</body>
+</html>
